@@ -12,12 +12,12 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 body{min-height:100svh;color:var(--cream);overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#48162f 0%,#1d0d1c 48%,#09070d 100%)}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:22px 16px}
-.panel{width:min(100%,510px);max-height:calc(100svh - 44px);overflow:auto;text-align:center;padding:clamp(24px,6vw,42px) 23px;border:1px solid #ff9bc52c;border-radius:28px;background:var(--glass);backdrop-filter:blur(17px);box-shadow:0 24px 80px #0008;scrollbar-width:none;animation:appear .55s ease both}
+.panel{width:min(100%,520px);max-height:calc(100svh - 44px);overflow:auto;text-align:center;padding:clamp(24px,6vw,42px) 23px;border:1px solid #ff9bc52c;border-radius:28px;background:var(--glass);backdrop-filter:blur(17px);box-shadow:0 24px 80px #0008;scrollbar-width:none;animation:appear .55s ease both}
 .panel::-webkit-scrollbar{display:none}
 @keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
 h1{font-size:clamp(28px,7.5vw,41px);line-height:1.13;margin:0 0 15px;letter-spacing:-.04em}
-p{font-size:clamp(15px,4vw,17px);line-height:1.65;color:#f4dce8;margin:0 auto 22px;max-width:410px}
+p{font-size:clamp(15px,4vw,17px);line-height:1.65;color:#f4dce8;margin:0 auto 22px;max-width:420px}
 .small{font-size:12px;color:var(--muted);margin:14px auto 0}
 .heart{font-size:43px;display:block;margin:0 auto 16px;filter:drop-shadow(0 0 18px #ff4d9880);animation:beat 1.55s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -26,12 +26,12 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 .secondary{background:#ffffff0d;border:1px solid #ff9bc544;box-shadow:none;margin-top:9px}
 .progress{height:4px;background:#ffffff18;border-radius:8px;overflow:hidden;margin:0 auto 22px;max-width:270px}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d98,#ffd0e3);transition:width .4s}
-.route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:25px 0 16px;font-size:12px;color:#ffe3ef}
+.route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px;font-size:12px;color:#ffe3ef}
 .city{font-weight:700;white-space:nowrap}
 .flightline{height:2px;flex:1;position:relative;background:linear-gradient(90deg,#ff70aa66,#ffc2dc)}
-.plane{position:absolute;left:0;top:50%;font-size:23px;transform:translate(-50%,-55%);filter:drop-shadow(0 0 8px #ff7db5);animation:fly 5s ease-in-out infinite alternate}
-@keyframes fly{from{left:4%;transform:translate(-50%,-55%) rotate(0)}to{left:96%;transform:translate(-50%,-55%) rotate(0)}}
-.airport-note{font-size:12px;color:#dcb9cb;margin:0 0 20px}
+.plane{position:absolute;left:0;top:50%;font-size:21px;transform:translate(-50%,-55%);filter:drop-shadow(0 0 8px #ff7db5);animation:fly 4.2s ease-in-out infinite alternate}
+@keyframes fly{from{left:4%;transform:translate(-50%,-55%)}to{left:96%;transform:translate(-50%,-55%)}}
+.airport-note{font-size:12px;color:#dcb9cb;margin:0 0 14px}
 .date-card{border:1px solid #ff9bc53a;background:#ff4d9810;border-radius:18px;padding:16px;margin:20px auto;max-width:330px}
 .date-big{font-size:28px;font-weight:750;color:#ffd2e5;letter-spacing:.02em}
 .date-label{font-size:12px;color:#e7c4d5;margin-top:4px}
@@ -45,23 +45,20 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 .tap-heart.pulse{animation:pulse .35s ease}
 @keyframes pulse{50%{transform:scale(1.15);box-shadow:0 0 65px #ff4d9877}}
 .counter{font-size:12px;color:#ffcae0;margin-top:9px}
-.letter{border:1px solid #ff9bc544;border-radius:18px;padding:18px 16px;background:#ff4d980d;text-align:left;margin:20px 0;color:#ffe8f2;font-size:15px;line-height:1.7}
-.letter .sign{color:#ffb4d2;text-align:right;margin-top:12px}
 
-/* Сцена перелёта */
-.flight-scene{position:relative;width:100%;height:clamp(260px,46svh,360px);margin:14px 0 18px;border-radius:20px;overflow:hidden;border:1px solid #ff9bc544;background:radial-gradient(circle at 50% 35%,#3c1430 0%,#160916 65%,#09060c 100%);box-shadow:inset 0 0 45px #ff4d981f}
+.flight-scene{position:relative;width:100%;height:clamp(285px,50svh,390px);margin:10px 0 14px;border-radius:22px;overflow:hidden;border:1px solid #ff9bc544;background:radial-gradient(circle at 50% 35%,#3d1432 0%,#150917 65%,#08050b 100%);box-shadow:inset 0 0 55px #ff4d9824}
 #flightCanvas{width:100%;height:100%;display:block}
 .flight-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px}
 .flight-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.04em}
-.flight-badge{padding:5px 10px;border-radius:999px;background:rgba(16,8,19,.72);border:1px solid #ff9bc53b;color:#ffe5f0;backdrop-filter:blur(8px)}
+.flight-badge{padding:5px 10px;border-radius:999px;background:rgba(16,8,19,.76);border:1px solid #ff9bc53b;color:#ffe5f0;backdrop-filter:blur(8px)}
 .flight-pct{font-weight:700;color:#ffc4de;font-variant-numeric:tabular-nums}
-.flight-arrival{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,77,152,.22),rgba(9,6,12,.55) 75%);opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s ease;backdrop-filter:blur(2px)}
+.flight-arrival{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,77,152,.22),rgba(9,6,12,.58) 78%);opacity:0;visibility:hidden;transition:opacity .75s ease,visibility .75s ease;backdrop-filter:blur(2px)}
 .flight-arrival.show{opacity:1;visibility:visible}
-.flight-arrival-box{text-align:center;transform:scale(.9);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.flight-arrival-box{text-align:center;transform:scale(.88);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
 .flight-arrival.show .flight-arrival-box{transform:scale(1)}
-.flight-arrival-heart{font-size:42px;display:block;filter:drop-shadow(0 0 20px #ff4d98);animation:beat 1.4s infinite}
-.flight-arrival-text{margin-top:6px;font-size:22px;font-weight:750;color:#fff2f8;text-shadow:0 0 24px #ff4d98b0}
-.flight-controls{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.flight-arrival-heart{font-size:44px;display:block;filter:drop-shadow(0 0 22px #ff4d98);animation:beat 1.4s infinite}
+.flight-arrival-text{margin-top:6px;font-size:23px;font-weight:750;color:#fff2f8;text-shadow:0 0 24px #ff4d98b0}
+.flight-controls{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
 .flight-btn-mini{width:auto;max-width:none;padding:8px 14px;font-size:12px;border-radius:12px;background:#ffffff12;border:1px solid #ff9bc544;box-shadow:none}
 
 .final{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:26px;background:radial-gradient(ellipse at center,#681b48 0%,#260d25 48%,#09070d 100%);opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity 1s,transform 1s,visibility 1s}
@@ -91,8 +88,8 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 <script>
 const pages=[
 {eyebrow:"Для самой родной",heading:"Сначала просто улыбнись",message:"Я хотел сделать для тебя что-то не совсем обычное. Не просто написать пару строк, а собрать маленькую историю, которую ты сможешь спокойно пройти от начала до конца. Так что устраивайся поудобнее, это для тебя ❤️"},
-{eyebrow:"Два города, одна история",heading:"Харьков и Оснабрюк",message:"Сейчас между нами немало километров. Ты в Оснабрюке, я в Харькове. Иногда очень хочется просто оказаться рядом, а не смотреть на расстояние между нами. Но даже через все эти километры ты занимаешь огромное место в моём сердце.",extra:"flight"},
-{eyebrow:"Отдельная сцена",heading:"Наш перелёт к тебе",message:"Смотри, как этот маршрут оживает: от Харькова до Оснабрюка. Просто побудь в этом моменте — он про нас ❤️",extra:"flightScene"},
+{eyebrow:"Вступление",heading:"Харьков и Оснабрюк",message:"Между нами сотни километров, но в мыслях я рядом с тобой каждый день. Сейчас — короткий разгон перед главным маршрутом.",extra:"flightIntro"},
+{eyebrow:"Главное событие",heading:"Наш перелёт к тебе",message:"Реальные координаты Харькова и Оснабрюка, красивая дуга над Европой и посадка прямо к тебе ❤️",extra:"flightScene"},
 {eyebrow:"Наше начало",heading:"15 августа ❤️",message:"Именно с 15 августа началась наша история. Для кого-то это просто дата в календаре, а для меня это день, который хочется помнить. С него появилось наше «мы», наши разговоры, улыбки, моменты и всё то, что стало таким дорогим.",extra:"date"},
 {eyebrow:"Немного о нас",heading:"Расстояние не отменяет близости",message:"Конечно, мне хочется не только переписываться и созваниваться. Хочется гулять вместе, обнимать тебя, смеяться рядом и делить самые обычные моменты. Но пока нас разделяют города, я всё равно рад каждому нашему разговору и каждой возможности побыть с тобой.",extra:"timeline"},
 {eyebrow:"Маленький интерактив",heading:"Отправим тебе немного тепла?",message:"Нажми на сердечко несколько раз. Представь, что с каждым касанием я отправляю тебе ещё одно объятие из Харькова в Оснабрюк.",extra:"tap"},
@@ -104,11 +101,64 @@ const pages=[
 {eyebrow:"И последнее пожелание",heading:"Пусть впереди будет много нашего",message:"Желаю нам побольше поводов улыбаться, интересных разговоров, тёплых вечеров и счастливых воспоминаний. Пусть впереди будет больше встреч, чем расставаний, больше объятий, чем экранов, и больше моментов, которые мы будем проживать рядом. Я очень хочу, чтобы у нас всё складывалось хорошо (и чтобы однажды расстояние осталось просто воспоминанием)"},
 {eyebrow:"От всего сердца",heading:"Я просто хочу сказать тебе...",message:"Спасибо тебе за то, что ты есть. Я очень дорожу тобой, Кариш. Мне хочется заботиться о тебе, поддерживать, радовать и быть рядом, когда тебе это нужно. Я не обещаю идеальности, но могу сказать честно: мои чувства к тебе настоящие, и ты мне очень нужна. А теперь осталось самое главное..."}
 ];
+
 let step=-1,taps=0,flightController=null;
 const panel=document.getElementById("panel"),eyebrow=document.getElementById("eyebrow"),heading=document.getElementById("heading"),message=document.getElementById("message"),hint=document.getElementById("hint"),bar=document.getElementById("bar"),next=document.getElementById("next"),extra=document.getElementById("extra");
 
+// Реалистичный силуэт пассажирского лайнера (SVG data URI для чёткой геометрии на Canvas)
+const AIRLINER_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+  <defs>
+    <linearGradient id="fus" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5c3d6"/>
+      <stop offset="65%" stop-color="#fff8fc"/>
+      <stop offset="100%" stop-color="#ff9bc5"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2f8"/>
+      <stop offset="100%" stop-color="#d4a8c1"/>
+    </linearGradient>
+  </defs>
+  <!-- Теневой контур -->
+  <g opacity="0.28" transform="translate(2,4)">
+    <path d="M18 59 L43 55 L88 18 L104 18 L82 56 L142 56 C156 56 165 58 169 60 C165 62 156 64 142 64 L82 64 L104 102 L88 102 L43 65 L18 61 Z" fill="#000"/>
+  </g>
+  <!-- Горизонтальный стабилизатор -->
+  <path d="M22 58 L10 37 L22 37 L38 57 Z" fill="url(#wing)"/>
+  <path d="M22 62 L10 83 L22 83 L38 63 Z" fill="url(#wing)"/>
+  <!-- Основные стреловидные крылья -->
+  <path d="M74 56 L92 14 L109 14 L98 56 Z" fill="url(#wing)"/>
+  <path d="M74 64 L92 106 L109 106 L98 64 Z" fill="url(#wing)"/>
+  <!-- Законцовки крыльев (winglets) -->
+  <path d="M92 14 L106 8 L113 11 L109 14 Z" fill="#ff4d98"/>
+  <path d="M92 106 L106 112 L113 109 L109 106 Z" fill="#ff4d98"/>
+  <!-- Гондолы двигателей -->
+  <rect x="83" y="34" width="21" height="8" rx="4" fill="#c99bb5" stroke="#fff2f8" stroke-width="1"/>
+  <rect x="83" y="78" width="21" height="8" rx="4" fill="#c99bb5" stroke="#fff2f8" stroke-width="1"/>
+  <!-- Фюзеляж -->
+  <path d="M12 60 C16 55 32 54 60 54 L138 54 C156 54 167 57 171 60 C167 63 156 66 138 66 L60 66 C32 66 16 65 12 60 Z" fill="url(#fus)"/>
+  <!-- Киль -->
+  <path d="M24 60 L12 46 L26 49 L36 60 Z" fill="#ff4d98"/>
+  <!-- Ряд иллюминаторов -->
+  <g fill="#2b1225" opacity="0.72">
+    <circle cx="62" cy="60" r="1.2"/><circle cx="69" cy="60" r="1.2"/><circle cx="76" cy="60" r="1.2"/>
+    <circle cx="83" cy="60" r="1.2"/><circle cx="90" cy="60" r="1.2"/><circle cx="97" cy="60" r="1.2"/>
+    <circle cx="104" cy="60" r="1.2"/><circle cx="111" cy="60" r="1.2"/><circle cx="118" cy="60" r="1.2"/>
+    <circle cx="125" cy="60" r="1.2"/><circle cx="132" cy="60" r="1.2"/>
+  </g>
+  <!-- Остекление кабины -->
+  <path d="M148 56.5 C155 56.8 160 58.2 162 60 C160 61.8 155 63.2 148 63.5 Z" fill="#180a16"/>
+</svg>`;
+const airlinerImg=new Image();
+airlinerImg.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(AIRLINER_SVG);
+
 function extraHTML(type){
- if(type==="flight")return `<div class="route"><span class="city">ХАРЬКОВ</span><div class="flightline"><span class="plane">✈</span></div><span class="city">ОСНАБРЮК</span></div><div class="airport-note">Пусть однажды этот маршрут станет нашим маршрутом навстречу друг другу</div>`;
+ if(type==="flightIntro")return `
+  <div class="route">
+    <span class="city">ХАРЬКОВ</span>
+    <div class="flightline"><span class="plane">✈</span></div>
+    <span class="city">ОСНАБРЮК</span>
+  </div>
+  <div class="airport-note">49.99°N, 36.23°E → 52.28°N, 8.04°E · Вступление</div>`;
  if(type==="flightScene")return `
   <div class="flight-scene" id="flightScene">
     <canvas id="flightCanvas"></canvas>
@@ -145,51 +195,61 @@ function initFlightScene(){
  if(!canvas||!scene)return;
 
  const ctx=canvas.getContext("2d");
- const DURATION=18000; // 18 секунд
+ const DURATION=18500;
  let rafId=0,startTime=0,finished=false,destroyed=false;
 
- // Упрощённые контуры Европы в нормализованных координатах [0..1]
- const europePolygons=[
-  // Материковая Европа + Скандинавия (схематичный реалистичный силуэт)
-  [[0.44,0.12],[0.50,0.14],[0.56,0.20],[0.58,0.28],[0.53,0.34],[0.48,0.32],[0.45,0.25],[0.40,0.26]],
-  [[0.22,0.44],[0.31,0.42],[0.42,0.45],[0.53,0.44],[0.66,0.41],[0.79,0.43],[0.88,0.50],[0.84,0.62],[0.75,0.69],[0.66,0.67],[0.60,0.75],[0.55,0.73],[0.52,0.64],[0.46,0.66],[0.42,0.78],[0.36,0.77],[0.34,0.69],[0.24,0.73],[0.18,0.67],[0.21,0.56]],
-  // Великобритания
-  [[0.24,0.34],[0.29,0.33],[0.31,0.42],[0.26,0.46],[0.22,0.43]],
-  // Италия (сапог)
-  [[0.46,0.64],[0.51,0.65],[0.56,0.74],[0.60,0.82],[0.57,0.84],[0.51,0.74],[0.46,0.69]]
+ // Географическая проекция Европы (lon, lat) -> нормализованные [0..1]
+ const LON_MIN=-11,LON_MAX=41,LAT_MIN=35,LAT_MAX=71;
+ function geoToNorm(lon,lat){
+  const x=(lon-LON_MIN)/(LON_MAX-LON_MIN);
+  const y=1-(lat-LAT_MIN)/(LAT_MAX-LAT_MIN);
+  return {x,y};
+ }
+
+ // Более детальные контуры Европы (lon, lat)
+ const europeCoords=[
+  // Материковая Европа
+  [[-9.5,38.7],[-9.1,42.8],[-4.5,43.5],[-1.8,43.4],[-1.5,47.8],[-4.8,48.4],[2.0,51.0],[4.8,51.9],[5.0,53.4],[8.5,53.7],[9.2,54.9],[12.1,54.4],[14.3,53.9],[18.6,54.5],[21.0,55.7],[24.1,57.0],[27.6,59.4],[30.3,60.0],[34.0,61.8],[39.8,65.5],[40.5,56.5],[38.2,47.2],[36.5,45.2],[33.6,44.6],[30.7,46.4],[28.6,45.3],[29.7,43.8],[27.9,43.2],[25.5,40.8],[23.7,37.9],[21.8,36.8],[19.4,40.5],[16.3,43.5],[13.8,45.6],[12.3,45.4],[15.5,41.8],[18.0,40.1],[16.5,38.0],[15.1,38.2],[12.5,41.9],[9.2,44.3],[7.5,43.7],[3.1,42.4],[0.5,40.7],[-5.6,36.0],[-8.9,37.0]],
+  // Великобритания и Ирландия
+  [[-5.7,50.1],[-5.1,51.7],[-3.2,53.3],[-5.9,54.6],[-3.1,55.0],[-2.0,57.6],[-6.2,58.5],[-5.0,56.0],[-1.2,53.6],[1.7,52.5],[1.3,51.2],[-1.7,50.7]],
+  [[-10.2,51.8],[-9.5,54.2],[-6.1,55.2],[-5.5,53.4],[-6.2,52.2]],
+  // Скандинавия
+  [[5.3,59.0],[6.0,60.8],[10.7,63.4],[16.5,68.2],[24.0,70.6],[31.0,70.2],[28.2,65.7],[23.5,63.5],[18.8,63.0],[17.8,59.4],[14.3,55.5],[12.0,57.7],[10.5,59.1]],
+  // Исландия
+  [[-22.6,64.1],[-21.9,66.1],[-16.2,66.4],[-13.6,65.1],[-18.0,63.5]]
  ];
 
- const kharkiv={x:0.75,y:0.53,label:"Харьков"};
- const osnabruck={x:0.39,y:0.47,label:"Оснабрюк"};
+ const kharkivGeo=geoToNorm(36.23,49.99);
+ const osnabruckGeo=geoToNorm(8.04,52.28);
 
- const clouds=Array.from({length:10},(_,i)=>({
-  x:Math.random(),y:0.12+Math.random()*0.76,
-  r:18+Math.random()*28,speed:(0.004+Math.random()*0.006)*(i%2?1:-1),alpha:0.05+Math.random()*0.08
+ const clouds=Array.from({length:12},(_,i)=>({
+  x:Math.random(),y:0.08+Math.random()*0.84,
+  r:22+Math.random()*34,speed:(0.003+Math.random()*0.005)*(i%2?1:-1),alpha:0.045+Math.random()*0.075
  }));
- const miniStars=Array.from({length:48},()=>({
-  x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.4,phase:Math.random()*Math.PI*2
+ const miniStars=Array.from({length:56},()=>({
+  x:Math.random(),y:Math.random(),r:0.55+Math.random()*1.35,phase:Math.random()*Math.PI*2
  }));
 
- let w=0,h=0,dpr=1;
+ let w=0,h=0,dpr=1,flashAlpha=0;
  function resize(){
   const rect=scene.getBoundingClientRect();
-  w=Math.max(240,rect.width);h=Math.max(200,rect.height);
+  w=Math.max(240,rect.width);h=Math.max(220,rect.height);
   dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=w*dpr;canvas.height=h*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
  }
 
  function easeInOutCubic(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
- function easeOutCubic(t){return 1-Math.pow(1-t,3)}
+ function easeOutQuart(t){return 1-Math.pow(1-t,4)}
 
- // Квадратичная кривая Безье между Харьковом и Оснабрюком (дуга вверх)
- function getCurvePoints(mapW,mapH){
-  const p0={x:kharkiv.x*mapW,y:kharkiv.y*mapH};
-  const p2={x:osnabruck.x*mapW,y:osnabruck.y*mapH};
-  const p1={x:(p0.x+p2.x)*0.5,y:Math.min(p0.y,p2.y)-mapH*0.22};
+ function getArcPoints(mapW,mapH){
+  const p0={x:kharkivGeo.x*mapW,y:kharkivGeo.y*mapH};
+  const p2={x:osnabruckGeo.x*mapW,y:osnabruckGeo.y*mapH};
+  const dist=Math.hypot(p2.x-p0.x,p2.y-p0.y);
+  const p1={x:(p0.x+p2.x)*0.5,y:Math.min(p0.y,p2.y)-dist*0.24};
   return {p0,p1,p2};
  }
- function sampleCurve(p0,p1,p2,t){
+ function sampleArc(p0,p1,p2,t){
   const u=1-t;
   const x=u*u*p0.x+2*u*t*p1.x+t*t*p2.x;
   const y=u*u*p0.y+2*u*t*p1.y+t*t*p2.y;
@@ -198,81 +258,32 @@ function initFlightScene(){
   return {x,y,angle:Math.atan2(dy,dx)};
  }
 
- function drawAirliner(x,y,angle,scale){
+ function drawAirliner(x,y,angle,scale,landingGlow){
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(angle);
   ctx.scale(scale,scale);
 
   // Мягкое свечение вокруг лайнера
-  const glow=ctx.createRadialGradient(0,0,2,0,0,28);
-  glow.addColorStop(0,"rgba(255,155,197,0.55)");
+  const glow=ctx.createRadialGradient(0,0,2,0,0,34);
+  glow.addColorStop(0,landingGlow?"rgba(255,235,246,0.95)":"rgba(255,155,197,0.52)");
   glow.addColorStop(1,"rgba(255,77,152,0)");
   ctx.fillStyle=glow;
-  ctx.beginPath();ctx.arc(0,0,28,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
 
-  // Крылья (стреловидные, реалистичные пропорции)
-  ctx.fillStyle="#ffeef6";
-  ctx.beginPath();
-  ctx.moveTo(4,-1.5);
-  ctx.lineTo(-9,-18);
-  ctx.lineTo(-14,-18);
-  ctx.lineTo(-6,-1.5);
-  ctx.closePath();
-  ctx.fill();
+  if(airlinerImg.complete&&airlinerImg.naturalWidth>0){
+   ctx.drawImage(airlinerImg,-30,-20,60,40);
+  }else{
+   ctx.fillStyle="#fff2f8";
+   ctx.beginPath();ctx.ellipse(0,0,22,4,0,0,Math.PI*2);ctx.fill();
+  }
 
-  ctx.beginPath();
-  ctx.moveTo(4,1.5);
-  ctx.lineTo(-9,18);
-  ctx.lineTo(-14,18);
-  ctx.lineTo(-6,1.5);
-  ctx.closePath();
-  ctx.fill();
-
-  // Горизонтальный стабилизатор (хвост)
-  ctx.beginPath();
-  ctx.moveTo(-14,-1);
-  ctx.lineTo(-21,-7.5);
-  ctx.lineTo(-23.5,-7.5);
-  ctx.lineTo(-19,-1);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.moveTo(-14,1);
-  ctx.lineTo(-21,7.5);
-  ctx.lineTo(-23.5,7.5);
-  ctx.lineTo(-19,1);
-  ctx.closePath();
-  ctx.fill();
-
-  // Двигатели под крыльями
-  ctx.fillStyle="#d8b8c9";
-  ctx.fillRect(-5,-10.5,6.5,2.6);
-  ctx.fillRect(-5,7.9,6.5,2.6);
-
-  // Фюзеляж
-  const bodyGrad=ctx.createLinearGradient(-24,0,18,0);
-  bodyGrad.addColorStop(0,"#f3d5e5");
-  bodyGrad.addColorStop(0.65,"#fff7fb");
-  bodyGrad.addColorStop(1,"#ff9bc5");
-  ctx.fillStyle=bodyGrad;
-  ctx.beginPath();
-  ctx.ellipse(-2,0,21,3.4,0,0,Math.PI*2);
-  ctx.fill();
-
-  // Киль с розовым акцентом
-  ctx.fillStyle="#ff4d98";
-  ctx.beginPath();
-  ctx.moveTo(-15,0);
-  ctx.lineTo(-23,-4.2);
-  ctx.lineTo(-23,4.2);
-  ctx.closePath();
-  ctx.fill();
-
-  // Иллюминаторы / кабина
-  ctx.fillStyle="#1b0c1a";
-  ctx.beginPath();ctx.ellipse(13.5,0,2.2,1.3,0,0,Math.PI*2);ctx.fill();
+  // Навигационные огни на законцовках крыльев
+  const blink=0.55+0.45*Math.sin(performance.now()*0.012);
+  ctx.fillStyle=`rgba(255,95,165,${blink})`;
+  ctx.beginPath();ctx.arc(2,-14,2.1,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=`rgba(205,255,235,${blink})`;
+  ctx.beginPath();ctx.arc(2,14,2.1,0,Math.PI*2);ctx.fill();
 
   ctx.restore();
  }
@@ -282,167 +293,187 @@ function initFlightScene(){
   const elapsed=now-startTime;
   const rawT=Math.min(1,Math.max(0,elapsed/DURATION));
 
-  // Фазы полёта:
-  // 0..0.10 — карта и точки
-  // 0.10..0.18 — пунктирный маршрут
-  // 0.18..0.92 — плавный полёт с замедлением на подлёте
-  // 0.92..1.00 — прибытие
-  const mapAlpha=Math.min(1,rawT/0.12);
-  const routeDrawT=rawT<0.10?0:Math.min(1,(rawT-0.10)/0.10);
-  const flightRaw=rawT<0.16?0:Math.min(1,(rawT-0.16)/0.76);
-  const flightT=flightRaw<0.8?easeInOutCubic(flightRaw/0.8)*0.8:0.8+easeOutCubic((flightRaw-0.8)/0.2)*0.2;
+  const mapAlpha=Math.min(1,rawT/0.11);
+  const routeDrawT=rawT<0.09?0:Math.min(1,(rawT-0.09)/0.10);
+  const flightRaw=rawT<0.15?0:Math.min(1,(rawT-0.15)/0.72);
+  // Плавное замедление перед касанием Оснабрюка
+  const flightT=flightRaw<0.75
+   ?easeInOutCubic(flightRaw/0.75)*0.75
+   :0.75+easeOutQuart((flightRaw-0.75)/0.25)*0.25;
 
   ctx.clearRect(0,0,w,h);
 
   // Звёзды на фоне
   for(const s of miniStars){
-   const a=0.25+0.45*Math.sin(now*0.002+s.phase);
+   const a=0.22+0.48*Math.sin(now*0.002+s.phase);
    ctx.fillStyle=`rgba(255,224,240,${a})`;
    ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();
   }
 
-  // Облака (лёгкий параллакс)
+  // Облака
   for(const c of clouds){
-   const cx=((c.x+now*0.000012*c.speed)%1.2-0.1)*w;
+   const cx=((c.x+now*0.00001*c.speed)%1.25-0.125)*w;
    const cy=c.y*h;
-   const g=ctx.createRadialGradient(cx,cy,2,cx,cy,c.r*1.6);
+   const g=ctx.createRadialGradient(cx,cy,2,cx,cy,c.r*1.7);
    g.addColorStop(0,`rgba(255,214,235,${c.alpha})`);
    g.addColorStop(1,"rgba(255,214,235,0)");
    ctx.fillStyle=g;
-   ctx.beginPath();ctx.arc(cx,cy,c.r*1.6,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(cx,cy,c.r*1.7,0,Math.PI*2);ctx.fill();
   }
 
-  // Масштаб карты и плавное следование камеры за самолётом
-  const mapW=w*1.45;
-  const mapH=h*1.45;
-  const {p0,p1,p2}=getCurvePoints(mapW,mapH);
-  const planePose=sampleCurve(p0,p1,p2,flightT);
+  const mapW=w*1.65;
+  const mapH=h*1.65;
+  const {p0,p1,p2}=getArcPoints(mapW,mapH);
+  const planePose=sampleArc(p0,p1,p2,flightT);
 
-  let camX,camY,zoom=0.84;
-  if(rawT<0.16){
-   // Обзор обоих городов
-   const midX=(p0.x+p2.x)*0.5;
-   const midY=(p0.y+p2.y)*0.5-mapH*0.05;
-   camX=w*0.5-midX*zoom;
-   camY=h*0.5-midY*zoom;
-  }else{
-   // Следование за самолётом с мягким зумом
-   zoom=0.92+Math.sin(flightT*Math.PI)*0.12;
+  // Камера следует за самолётом
+  const midX=(p0.x+p2.x)*0.5;
+  const midY=(p0.y+p2.y)*0.5-mapH*0.04;
+  const baseZoom=Math.min(w/mapW,h/mapH)*1.48;
+  const baseCamX=w*0.5-midX*baseZoom;
+  const baseCamY=h*0.5-midY*baseZoom;
+
+  let camX=baseCamX,camY=baseCamY,zoom=baseZoom;
+  if(rawT>=0.15){
+   const followBlend=Math.min(1,(rawT-0.15)/0.14);
+   const landingEase=rawT>0.87?1-Math.min(1,(rawT-0.87)/0.13)*0.45:1;
+   zoom=(baseZoom*1.12+Math.sin(flightT*Math.PI)*0.14)*landingEase;
    const targetCamX=w*0.5-planePose.x*zoom;
    const targetCamY=h*0.5-planePose.y*zoom;
-   const blend=Math.min(1,(rawT-0.16)/0.14);
-   const midX=(p0.x+p2.x)*0.5;
-   const midY=(p0.y+p2.y)*0.5-mapH*0.05;
-   const baseCamX=w*0.5-midX*0.84;
-   const baseCamY=h*0.5-midY*0.84;
-   camX=baseCamX+(targetCamX-baseCamX)*blend;
-   camY=baseCamY+(targetCamY-baseCamY)*blend;
+   camX=baseCamX+(targetCamX-baseCamX)*followBlend;
+   camY=baseCamY+(targetCamY-baseCamY)*followBlend;
   }
 
   ctx.save();
   ctx.translate(camX,camY);
   ctx.scale(zoom,zoom);
 
-  // Контуры Европы с лёгкой подсветкой
+  // Подсвеченная карта Европы
   ctx.save();
   ctx.globalAlpha=mapAlpha;
   ctx.shadowColor="rgba(255,77,152,0.35)";
-  ctx.shadowBlur=16;
-  ctx.fillStyle="rgba(255,155,197,0.11)";
-  ctx.strokeStyle="rgba(255,180,218,0.48)";
-  ctx.lineWidth=1.8;
-  for(const poly of europePolygons){
+  ctx.shadowBlur=18;
+  ctx.fillStyle="rgba(255,155,197,0.12)";
+  ctx.strokeStyle="rgba(255,190,222,0.54)";
+  ctx.lineWidth=1.6;
+  for(const coords of europeCoords){
    ctx.beginPath();
-   poly.forEach(([nx,ny],idx)=>{
-    const px=nx*mapW,py=ny*mapH;
+   coords.forEach(([lon,lat],idx)=>{
+    const pt=geoToNorm(lon,lat);
+    const px=pt.x*mapW,py=pt.y*mapH;
     if(idx===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
    });
    ctx.closePath();ctx.fill();ctx.stroke();
   }
   ctx.restore();
 
-  // Светящийся пунктирный маршрут
+  // Светящийся пунктирный маршрут между городами
   if(routeDrawT>0){
    ctx.save();
-   ctx.strokeStyle="rgba(255,175,214,0.55)";
-   ctx.lineWidth=2.4;
+   ctx.strokeStyle="rgba(255,180,218,0.52)";
+   ctx.lineWidth=2.2;
    ctx.setLineDash([6,7]);
    ctx.beginPath();
-   const steps=48;
+   const steps=64;
    const maxStep=Math.max(1,Math.floor(steps*routeDrawT));
    for(let i=0;i<=maxStep;i++){
-    const pt=sampleCurve(p0,p1,p2,i/steps);
+    const pt=sampleArc(p0,p1,p2,i/steps);
     if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
    }
    ctx.stroke();
    ctx.restore();
   }
 
-  // Светящийся след за самолётом
+  // Выразительный светящийся след за самолётом
   if(flightT>0.01){
    ctx.save();
-   const trailGrad=ctx.createLinearGradient(p0.x,p0.y,planePose.x,planePose.y);
-   trailGrad.addColorStop(0,"rgba(255,77,152,0.15)");
-   trailGrad.addColorStop(1,"rgba(255,196,222,0.95)");
-   ctx.strokeStyle=trailGrad;
-   ctx.lineWidth=3.6;
-   ctx.shadowColor="#ff4d98";
-   ctx.shadowBlur=14;
-   ctx.beginPath();
-   const steps=Math.max(2,Math.floor(90*flightT));
-   for(let i=0;i<=steps;i++){
-    const pt=sampleCurve(p0,p1,p2,(i/steps)*flightT);
-    if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
+   const segs=100;
+   const maxSeg=Math.max(2,Math.floor(segs*flightT));
+   for(let i=1;i<=maxSeg;i++){
+    const t0=((i-1)/segs)*flightT;
+    const t1=(i/segs)*flightT;
+    const a=sampleArc(p0,p1,p2,t0);
+    const b=sampleArc(p0,p1,p2,t1);
+    const age=i/maxSeg;
+    ctx.strokeStyle=`rgba(255,120,182,${0.12+age*0.85})`;
+    ctx.lineWidth=1.5+age*3.2;
+    ctx.shadowColor="#ff4d98";
+    ctx.shadowBlur=6+age*14;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
    }
-   ctx.stroke();
    ctx.restore();
   }
 
-  // Точки городов
-  function drawCity(pt,label,active){
+  // Города по реальным координатам
+  function drawCity(pt,label,pulse){
    ctx.save();
-   ctx.fillStyle=active?"#ff4d98":"#ffc4de";
+   if(pulse){
+    const r=8+((now*0.01)%16);
+    ctx.strokeStyle=`rgba(255,155,197,${Math.max(0,1-r/24)})`;
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);ctx.stroke();
+   }
+   ctx.fillStyle="#ff4d98";
    ctx.shadowColor="#ff4d98";ctx.shadowBlur=14;
-   ctx.beginPath();ctx.arc(pt.x,pt.y,6.2,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle="#fff2f8";
-   ctx.beginPath();ctx.arc(pt.x,pt.y,2.4,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(pt.x,pt.y,5.6,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#fff6fa";
+   ctx.beginPath();ctx.arc(pt.x,pt.y,2.2,0,Math.PI*2);ctx.fill();
    ctx.shadowBlur=0;
-   ctx.font="600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
-   ctx.fillStyle="#ffe8f2";
+   ctx.font="600 12px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+   ctx.fillStyle="#ffeef6";
    ctx.textAlign="center";
-   ctx.fillText(label,pt.x,pt.y-13);
+   ctx.fillText(label,pt.x,pt.y-12);
    ctx.restore();
   }
-  drawCity(p0,kharkiv.label,rawT>=0.16);
-  drawCity(p2,osnabruck.label,rawT>=0.92);
+  drawCity(p0,"Харьков",rawT>=0.15&&rawT<0.28);
+  drawCity(p2,"Оснабрюк",rawT>=0.85);
 
-  // Реалистичный лайнер (появляется при взлёте)
-  if(rawT>=0.16){
-   drawAirliner(planePose.x,planePose.y,planePose.angle,1.08);
+  // Вспышка огней при касании Оснабрюка
+  if(flightT>=0.985){
+   flashAlpha=Math.min(1,flashAlpha+0.08);
+  }
+  if(flashAlpha>0){
+   const g=ctx.createRadialGradient(p2.x,p2.y,1,p2.x,p2.y,46*flashAlpha);
+   g.addColorStop(0,`rgba(255,245,250,${flashAlpha})`);
+   g.addColorStop(0.45,`rgba(255,95,165,${flashAlpha*0.65})`);
+   g.addColorStop(1,"rgba(255,77,152,0)");
+   ctx.fillStyle=g;
+   ctx.beginPath();ctx.arc(p2.x,p2.y,46*flashAlpha,0,Math.PI*2);ctx.fill();
+  }
+
+  // Лайнер появляется при взлёте и плавно уменьшается при касании
+  if(rawT>=0.15){
+   const touchScale=flightT>0.92?1-(flightT-0.92)*2.6:1;
+   const scale=Math.max(0.55,1.02*touchScale);
+   drawAirliner(planePose.x,planePose.y,planePose.angle,scale,flightT>=0.98);
   }
 
   ctx.restore();
 
-  // HUD: фаза и процент
+  // HUD
   const pct=Math.round(flightT*100);
   pctEl.textContent=pct+"%";
-  if(rawT<0.10)phaseEl.textContent="Карта Европы";
-  else if(rawT<0.18)phaseEl.textContent="Прокладываем маршрут";
-  else if(rawT<0.26)phaseEl.textContent="Взлёт из Харькова";
-  else if(rawT<0.92)phaseEl.textContent="Полёт в Оснабрюк";
-  else phaseEl.textContent="Прибытие";
+  if(rawT<0.09)phaseEl.textContent="Карта Европы";
+  else if(rawT<0.15)phaseEl.textContent="Маршрут";
+  else if(rawT<0.24)phaseEl.textContent="Взлёт из Харькова";
+  else if(rawT<0.87)phaseEl.textContent="Полёт в Оснабрюк";
+  else if(rawT<0.99)phaseEl.textContent="Заход на посадку";
+  else phaseEl.textContent="Приземление";
 
-  if(rawT>=1&&!finished){
+  // Сначала касание и вспышка, затем надпись «Долетели ❤️»
+  if(rawT>=0.94&&!finished){
    finished=true;
-   arrivalEl.classList.add("show");
-   return; // Не запускаем заново автоматически
+   setTimeout(()=>{
+    if(!destroyed)arrivalEl.classList.add("show");
+   },900);
   }
+  if(rawT>=1)return; // Без автоповтора
   rafId=requestAnimationFrame(drawFrame);
  }
 
  function start(){
   cancelAnimationFrame(rafId);
-  finished=false;
+  finished=false;flashAlpha=0;
   arrivalEl.classList.remove("show");
   pctEl.textContent="0%";
   phaseEl.textContent="Карта Европы";
@@ -472,9 +503,7 @@ function render(){
  eyebrow.textContent=p.eyebrow;heading.textContent=p.heading;message.textContent=p.message;
  extra.innerHTML=extraHTML(p.extra);hint.textContent=step===pages.length-1?"Остался один маленький шаг":`Шаг ${step+1} из ${pages.length}`;
  bar.style.width=((step+1)/pages.length*100)+"%";next.textContent=step===pages.length-1?"Сказать самое главное ❤️":"Дальше ❤️";
- if(p.extra==="flightScene"){
-  initFlightScene();
- }
+ if(p.extra==="flightScene")initFlightScene();
  if(p.extra==="tap"){
   taps=0;document.getElementById("tapHeart").addEventListener("click",()=>{taps++;const el=document.getElementById("tapHeart");el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse");document.getElementById("tapCounter").textContent=`Отправлено объятий: ${taps}`;if(taps===5)document.getElementById("tapCounter").textContent="Пять объятий... и ещё миллион при встрече ❤️";makeHeart()});
  }
