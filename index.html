@@ -12,12 +12,12 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 body{min-height:100svh;color:var(--cream);overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#48162f 0%,#1d0d1c 48%,#09070d 100%)}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:22px 16px}
-.panel{width:min(100%,540px);max-height:calc(100svh - 44px);overflow:auto;text-align:center;padding:clamp(24px,6vw,42px) 23px;border:1px solid #ff9bc52c;border-radius:28px;background:var(--glass);backdrop-filter:blur(17px);box-shadow:0 24px 80px #0008;scrollbar-width:none;animation:appear .55s ease both}
+.panel{width:min(100%,510px);max-height:calc(100svh - 44px);overflow:auto;text-align:center;padding:clamp(24px,6vw,42px) 23px;border:1px solid #ff9bc52c;border-radius:28px;background:var(--glass);backdrop-filter:blur(17px);box-shadow:0 24px 80px #0008;scrollbar-width:none;animation:appear .55s ease both}
 .panel::-webkit-scrollbar{display:none}
 @keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
 h1{font-size:clamp(28px,7.5vw,41px);line-height:1.13;margin:0 0 15px;letter-spacing:-.04em}
-p{font-size:clamp(15px,4vw,17px);line-height:1.65;color:#f4dce8;margin:0 auto 22px;max-width:430px}
+p{font-size:clamp(15px,4vw,17px);line-height:1.65;color:#f4dce8;margin:0 auto 22px;max-width:410px}
 .small{font-size:12px;color:var(--muted);margin:14px auto 0}
 .heart{font-size:43px;display:block;margin:0 auto 16px;filter:drop-shadow(0 0 18px #ff4d9880);animation:beat 1.55s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -26,33 +26,12 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 .secondary{background:#ffffff0d;border:1px solid #ff9bc544;box-shadow:none;margin-top:9px}
 .progress{height:4px;background:#ffffff18;border-radius:8px;overflow:hidden;margin:0 auto 22px;max-width:270px}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d98,#ffd0e3);transition:width .4s}
-
-/* Новые стили для блока "История расстояния" */
-.cities-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 16px;text-align:left}
-.city-card{background:#ffffff0a;border:1px solid #ff9bc52f;border-radius:16px;overflow:hidden}
-.city-card img{width:100%;height:112px;object-fit:cover;display:block;background:#2a1224}
-.city-card .city-info{padding:10px}
-.city-card strong{display:block;font-size:13px;color:#ffe5f0;margin-bottom:3px}
-.city-card span{display:block;font-size:11px;line-height:1.4;color:#d9bdcc}
-.route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 12px;font-size:12px;color:#ffe3ef}
+.route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:25px 0 16px;font-size:12px;color:#ffe3ef}
 .city{font-weight:700;white-space:nowrap}
-.flightline{height:2px;flex:1;position:relative;background:#ffffff24;border-radius:2px}
-.flight-fill{position:absolute;left:0;top:0;height:100%;width:0%;background:linear-gradient(90deg,#ff4d98,#ffc2dc);border-radius:2px;transition:width .12s linear}
-.plane{position:absolute;left:0%;top:50%;font-size:21px;transform:translate(-50%,-52%);filter:drop-shadow(0 0 8px #ff7db5);transition:left .12s linear}
-.flight-msg-box{min-height:48px;display:grid;place-items:center;padding:10px 14px;border:1px solid #ff9bc533;background:#ff4d9812;border-radius:14px;margin-bottom:14px;font-size:13px;line-height:1.45;color:#ffe5f0}
-.flight-msg-box b{color:#ff9bc5}
-.airport-note{font-size:12px;color:#dcb9cb;margin:0 0 18px}
-.flight-replay{font-size:12px;padding:9px 14px;max-width:200px;margin:0 auto 14px;display:block}
-
-/* Оверлей после прилёта */
-.arrival-overlay{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:22px;background:rgba(12,6,14,.86);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.arrival-overlay.show{opacity:1;visibility:visible}
-.arrival-card{width:min(100%,420px);text-align:center;padding:30px 24px;border-radius:26px;border:1px solid #ff9bc54a;background:radial-gradient(ellipse at top,#4c1835,#1c0b1b);box-shadow:0 24px 80px #000a;transform:scale(.92);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.arrival-overlay.show .arrival-card{transform:scale(1)}
-.arrival-card .plane-big{font-size:44px;margin-bottom:12px;display:block;filter:drop-shadow(0 0 16px #ff4d9880)}
-.arrival-card h3{font-size:clamp(22px,6vw,28px);line-height:1.25;margin:0 0 12px;color:#fff2f8}
-.arrival-card p{font-size:14px;color:#e7c4d5;margin:0 auto 22px}
-
+.flightline{height:2px;flex:1;position:relative;background:linear-gradient(90deg,#ff70aa66,#ffc2dc)}
+.plane{position:absolute;left:0;top:50%;font-size:23px;transform:translate(-50%,-55%);filter:drop-shadow(0 0 8px #ff7db5);animation:fly 5s ease-in-out infinite alternate}
+@keyframes fly{from{left:4%;transform:translate(-50%,-55%) rotate(0)}to{left:96%;transform:translate(-50%,-55%) rotate(0)}}
+.airport-note{font-size:12px;color:#dcb9cb;margin:0 0 20px}
 .date-card{border:1px solid #ff9bc53a;background:#ff4d9810;border-radius:18px;padding:16px;margin:20px auto;max-width:330px}
 .date-big{font-size:28px;font-weight:750;color:#ffd2e5;letter-spacing:.02em}
 .date-label{font-size:12px;color:#e7c4d5;margin-top:4px}
@@ -66,6 +45,8 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 .tap-heart.pulse{animation:pulse .35s ease}
 @keyframes pulse{50%{transform:scale(1.15);box-shadow:0 0 65px #ff4d9877}}
 .counter{font-size:12px;color:#ffcae0;margin-top:9px}
+.letter{border:1px solid #ff9bc544;border-radius:18px;padding:18px 16px;background:#ff4d980d;text-align:left;margin:20px 0;color:#ffe8f2;font-size:15px;line-height:1.7}
+.letter .sign{color:#ffb4d2;text-align:right;margin-top:12px}
 .final{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:26px;background:radial-gradient(ellipse at center,#681b48 0%,#260d25 48%,#09070d 100%);opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity 1s,transform 1s,visibility 1s}
 .final.show{opacity:1;visibility:visible;transform:scale(1)}
 .final h2{font-size:clamp(38px,11vw,74px);line-height:1.1;letter-spacing:-.045em;margin:0;max-width:900px;text-shadow:0 0 35px #ff4d98a8;animation:finalPop 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -73,8 +54,8 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
 .final .heart{font-size:clamp(55px,14vw,95px);margin-bottom:24px}
 .float-heart{position:fixed;z-index:11;bottom:-40px;pointer-events:none;animation:rise var(--dur) linear forwards;font-size:var(--size);opacity:.9}
 @keyframes rise{to{transform:translate(var(--drift),-115vh) rotate(25deg);opacity:0}}
-@media(min-width:700px){.panel{padding:44px 40px}.city-card img{height:132px}}
-@media(max-height:700px){.panel{padding-top:20px;padding-bottom:20px}.heart{font-size:34px;margin-bottom:10px}p{margin-bottom:16px}.city-card img{height:92px}}
+@media(min-width:700px){.panel{padding:44px 40px}}
+@media(max-height:700px){.panel{padding-top:20px;padding-bottom:20px}.heart{font-size:34px;margin-bottom:10px}p{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -89,19 +70,7 @@ button:active{transform:scale(.97);filter:brightness(1.1)}
   <button id="next">Начать ❤️</button>
   <p class="small" id="hint">Это всё только для тебя</p>
 </section></main>
-
-<!-- Экран после прилёта -->
-<div class="arrival-overlay" id="arrivalOverlay">
-  <div class="arrival-card">
-    <span class="plane-big">🛬❤️</span>
-    <h3>«Когда-нибудь это расстояние останется просто воспоминанием»</h3>
-    <p>Самолёт приземлился в Оснабрюке. Однажды я действительно выйду из аэропорта, чтобы просто крепко тебя обнять.</p>
-    <button id="closeArrival">Идти дальше ❤️</button>
-  </div>
-</div>
-
 <div class="final" id="final"><div><span class="heart">❤️</span><h2>КАРИШКА,<br>Я ТЕБЯ ОЧЕНЬ СИЛЬНО ЛЮБЛЮ</h2></div></div>
-
 <script>
 const pages=[
 {eyebrow:"Для самой родной",heading:"Сначала просто улыбнись",message:"Я хотел сделать для тебя что-то не совсем обычное. Не просто написать пару строк, а собрать маленькую историю, которую ты сможешь спокойно пройти от начала до конца. Так что устраивайся поудобнее, это для тебя ❤️"},
@@ -117,112 +86,22 @@ const pages=[
 {eyebrow:"И последнее пожелание",heading:"Пусть впереди будет много нашего",message:"Желаю нам побольше поводов улыбаться, интересных разговоров, тёплых вечеров и счастливых воспоминаний. Пусть впереди будет больше встреч, чем расставаний, больше объятий, чем экранов, и больше моментов, которые мы будем проживать рядом. Я очень хочу, чтобы у нас всё складывалось хорошо (и чтобы однажды расстояние осталось просто воспоминанием)"},
 {eyebrow:"От всего сердца",heading:"Я просто хочу сказать тебе...",message:"Спасибо тебе за то, что ты есть. Я очень дорожу тобой, Кариш. Мне хочется заботиться о тебе, поддерживать, радовать и быть рядом, когда тебе это нужно. Я не обещаю идеальности, но могу сказать честно: мои чувства к тебе настоящие, и ты мне очень нужна. А теперь осталось самое главное..."}
 ];
-
-const flightMessages=[
-  {at:0,text:"Вылет из <b>Харькова</b> ✈️ Летим к тебе..."},
-  {at:25,text:"<b>15 августа</b> — день, с которого началась наша история ❤️"},
-  {at:50,text:"Тысячи километров, но мыслями я всегда рядом с тобой"},
-  {at:75,text:"Каждый звонок и сообщение делают нас ближе ✨"},
-  {at:98,text:"Подлетаем к <b>Оснабрюку</b>... Скоро приземление!"}
-];
-
-let step=-1,taps=0,flightTimer=null;
-const panel=document.getElementById("panel"),
-      eyebrow=document.getElementById("eyebrow"),
-      heading=document.getElementById("heading"),
-      message=document.getElementById("message"),
-      hint=document.getElementById("hint"),
-      bar=document.getElementById("bar"),
-      next=document.getElementById("next"),
-      extra=document.getElementById("extra"),
-      arrivalOverlay=document.getElementById("arrivalOverlay"),
-      closeArrival=document.getElementById("closeArrival");
-
-closeArrival.addEventListener("click",()=>arrivalOverlay.classList.remove("show"));
-
+let step=-1,taps=0;
+const panel=document.getElementById("panel"),eyebrow=document.getElementById("eyebrow"),heading=document.getElementById("heading"),message=document.getElementById("message"),hint=document.getElementById("hint"),bar=document.getElementById("bar"),next=document.getElementById("next"),extra=document.getElementById("extra");
 function extraHTML(type){
- if(type==="flight") return `
-   <div class="cities-grid">
-     <div class="city-card">
-       <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=80" alt="Харьков">
-       <div class="city-info">
-         <strong>Харьков</strong>
-         <span>«Здесь сейчас я, но мыслями часто рядом с тобой»</span>
-       </div>
-     </div>
-     <div class="city-card">
-       <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80" alt="Оснабрюк">
-       <div class="city-info">
-         <strong>Оснабрюк</strong>
-         <span>«А здесь ты, к которой мне так хочется приехать»</span>
-       </div>
-     </div>
-   </div>
-   <div class="route">
-     <span class="city">ХАРЬКОВ</span>
-     <div class="flightline">
-       <div class="flight-fill" id="flightFill"></div>
-       <span class="plane" id="flightPlane">✈</span>
-     </div>
-     <span class="city">ОСНАБРЮК</span>
-   </div>
-   <div class="flight-msg-box" id="flightMsg">Готовимся к вылету из Харькова...</div>
-   <button type="button" class="secondary flight-replay" id="replayFlight">Повторить полёт ✈️</button>
-   <div class="airport-note">Пусть однажды этот маршрут станет нашим маршрутом навстречу друг другу</div>
- `;
+ if(type==="flight")return `<div class="route"><span class="city">ХАРЬКОВ</span><div class="flightline"><span class="plane">✈</span></div><span class="city">ОСНАБРЮК</span></div><div class="airport-note">Пусть однажды этот маршрут станет нашим маршрутом навстречу друг другу</div>`;
  if(type==="date")return `<div class="date-card"><div class="date-big">15 АВГУСТА</div><div class="date-label">День, с которого началась наша история</div></div>`;
  if(type==="timeline")return `<div class="milestones"><div class="milestone"><i class="dot"></i><div><strong>15 августа</strong><span>Начало нашей истории и первое особенное «мы»</span></div></div><div class="milestone"><i class="dot"></i><div><strong>Каждый день после</strong><span>Сообщения, звонки, общие моменты и маленькие радости</span></div></div><div class="milestone"><i class="dot"></i><div><strong>То, что впереди</strong><span>Настоящие встречи, прогулки и объятия без расстояния</span></div></div></div>`;
  if(type==="tap")return `<div class="tap-heart" id="tapHeart"><span>💗</span></div><div class="counter" id="tapCounter">Отправлено объятий: 0</div>`;
  return "";
 }
-
-function startFlight(){
-  clearInterval(flightTimer);
-  const plane=document.getElementById("flightPlane");
-  const fill=document.getElementById("flightFill");
-  const msgBox=document.getElementById("flightMsg");
-  if(!plane||!fill||!msgBox)return;
-  let progress=0;
-  plane.style.left="0%";
-  fill.style.width="0%";
-  msgBox.innerHTML=flightMessages[0].text;
-  flightTimer=setInterval(()=>{
-    progress+=1;
-    plane.style.left=progress+"%";
-    fill.style.width=progress+"%";
-    for(let i=flightMessages.length-1;i>=0;i--){
-      if(progress>=flightMessages[i].at){
-        if(msgBox.innerHTML!==flightMessages[i].text){
-          msgBox.innerHTML=flightMessages[i].text;
-        }
-        break;
-      }
-    }
-    if(progress>=100){
-      clearInterval(flightTimer);
-      setTimeout(()=>{
-        if(pages[step]&&pages[step].extra==="flight"){
-          arrivalOverlay.classList.add("show");
-          for(let i=0;i<16;i++)setTimeout(makeHeart,i*90);
-        }
-      },600);
-    }
-  },95);
-}
-
 function render(){
- clearInterval(flightTimer);
- arrivalOverlay.classList.remove("show");
  step++;
  if(step>=pages.length){climax();return}
  const p=pages[step];panel.style.animation="none";void panel.offsetWidth;panel.style.animation="";
  eyebrow.textContent=p.eyebrow;heading.textContent=p.heading;message.textContent=p.message;
  extra.innerHTML=extraHTML(p.extra);hint.textContent=step===pages.length-1?"Остался один маленький шаг":`Шаг ${step+1} из ${pages.length}`;
  bar.style.width=((step+1)/pages.length*100)+"%";next.textContent=step===pages.length-1?"Сказать самое главное ❤️":"Дальше ❤️";
- if(p.extra==="flight"){
-   startFlight();
-   document.getElementById("replayFlight").addEventListener("click",startFlight);
- }
  if(p.extra==="tap"){
   taps=0;document.getElementById("tapHeart").addEventListener("click",()=>{taps++;const el=document.getElementById("tapHeart");el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse");document.getElementById("tapCounter").textContent=`Отправлено объятий: ${taps}`;if(taps===5)document.getElementById("tapCounter").textContent="Пять объятий... и ещё миллион при встрече ❤️";makeHeart()});
  }
