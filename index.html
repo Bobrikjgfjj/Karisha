@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Для Каришки</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 50% 35%, #1d0914 0%, #07050a 70%);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .screen {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 390px);
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.98);
+      position: absolute;
+    }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff77b7;
+      border: 1px solid rgba(255, 119, 183, 0.35);
+      background: rgba(255, 45, 135, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 24px rgba(255, 45, 135, 0.45);
+    }
+    .sub {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #ff99c8;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      min-height: 18px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2e88, #ff5f6d);
+      box-shadow: 0 8px 28px rgba(255, 46, 136, 0.38);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: none;
+      font-weight: 500;
+    }
+    .card {
+      background: rgba(18, 10, 18, 0.68);
+      border: 1px solid rgba(255, 119, 183, 0.25);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .reason {
+      margin: 16px 0 20px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 46, 136, 0.1);
+      border: 1px solid rgba(255, 119, 183, 0.22);
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ffe3f0;
+      min-height: 64px;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <section id="s1" class="screen card">
+    <div class="badge">SIGNAL: UA ↔ OSNABRÜCK</div>
+    <h1>Для Каришки</h1>
+    <p class="sub">Небольшой сигнал через расстояние. Нажми, когда будешь готова.</p>
+    <div id="status" class="mono">Ожидание касания...</div>
+    <button id="startBtn" class="btn">Открыть сигнал</button>
+  </section>
+
+  <section id="s2" class="screen hidden">
+    <div class="badge">Bloom Mode</div>
+    <h1>Ты — мой космос</h1>
+    <p class="sub">Нажми на экран в любом месте, чтобы зажечь ещё частиц.</p>
+    <button id="nextBtn" class="btn">Открыть послание</button>
+  </section>
+
+  <section id="s3" class="screen card hidden">
+    <div class="badge">Только для тебя</div>
+    <h1>Я скучаю, Кариш</h1>
+    <p class="sub">Даже когда между нами километры, ты всегда ближе всех.</p>
+    <div id="reasonBox" class="reason">Нажми кнопку ниже, чтобы вытащить карточку.</div>
+    <button id="reasonBtn" class="btn">Ещё одна причина</button>
+    <button id="hugBtn" class="btn btn-ghost">Обнять на расстоянии</button>
+  </section>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.expand?.();
+    const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
+
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, mode = "stars";
+    const particles = [];
+    const stars = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 90; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.4,
+        a: Math.random() * 0.7 + 0.2,
+        s: Math.random() * 0.015 + 0.005
+      });
+    }
+
+    function spawnFlower() {
+      particles.length = 0;
+      const cx = w / 2;
+      const cy = h * 0.42;
+      const scale = Math.min(w, h) * 0.34;
+      const word = "КАРИША";
+      for (let i = 0; i < 360; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.pow(Math.random(), 0.52);
+        const petal = 0.62 + 0.38 * Math.cos(5 * t);
+        particles.push({
+          tx: cx + Math.cos(t) * scale * r * petal,
+          ty: cy + Math.sin(t) * scale * r * petal,
+          x: cx + (Math.random() - 0.5) * w,
+          y: cy + (Math.random() - 0.5) * h,
+          vx: 0, vy: 0,
+          ch: word[i % word.length],
+          alpha: 0.4 + Math.random() * 0.6,
+          size: 10 + Math.random() * 5,
+          life: 9999,
+          type: "flower"
+        });
+      }
+    }
+
+    function burst(x, y, count = 28, heart = false) {
+      const chars = heart ? ["❤", "✦", "✧", "💖"] : ["✦", "✧", "•", "⋆"];
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          ch: chars[i % chars.length],
+          alpha: 1,
+          size: heart ? 14 + Math.random() * 8 : 10 + Math.random() * 6,
+          life: 70 + Math.random() * 40,
+          type: "burst"
+        });
+      }
+    }
+
+    function show(id) {
+      ["s1", "s2", "s3"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    const s1 = document.getElementById("s1");
+    const status = document.getElementById("status");
+    const reasons = [
+      "Ты умеешь делать обычный день тёплым одним сообщением.",
+      "С тобой даже расстояние не мешает чувствовать себя рядом.",
+      "У тебя самая уютная энергия и классное чувство юмора.",
+      "Мне нравится просто знать, что ты есть в моей жизни.",
+      "Когда мы наконец встретимся, я тебя не отпущу."
+    ];
+    let rIdx = 0;
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      haptic("medium");
+      status.textContent = "Устанавливаю канал...";
+      setTimeout(() => { status.textContent = "Готово."; }, 450);
+      setTimeout(() => {
+        mode = "flower";
+        spawnFlower();
+        show("s2");
+      }, 750);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      haptic("light");
+      mode = "stars";
+      burst(w / 2, h / 2, 42, true);
+      show("s3");
+    });
+
+    document.getElementById("reasonBtn").addEventListener("click", () => {
+      haptic("light");
+      document.getElementById("reasonBox").textContent = reasons[rIdx % reasons.length];
+      rIdx++;
+      burst(w / 2, h * 0.55, 22, false);
+    });
+
+    document.getElementById("hugBtn").addEventListener("click", () => {
+      haptic("heavy");
+      burst(w / 2, h * 0.45, 48, true);
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      if (mode === "flower" && !e.target.closest("button")) {
+        haptic("light");
+        burst(e.clientX, e.clientY, 26, false);
+      }
+    });
+
+    function loop() {
+      ctx.fillStyle = mode === "flower" ? "rgba(7, 5, 10, 0.22)" : "rgba(7, 5, 10, 0.35)";
+      ctx.fillRect(0, 0, w, h);
+
+      for (const st of stars) {
+        st.a += Math.sin(Date.now() * st.s) * 0.008;
+        ctx.fillStyle = `rgba(255, 210, 232, ${Math.max(0.15, Math.min(0.9, st.a))})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.type === "flower") {
+          p.x += (p.tx - p.x) * 0.06;
+          p.y += (p.ty - p.y) * 0.06;
+          ctx.fillStyle = `rgba(255, 95, 162, ${p.alpha})`;
+          ctx.font = `${p.size}px ui-monospace, monospace`;
+          ctx.fillText(p.ch, p.x, p.y);
+        } else {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.life -= 1;
+          p.alpha = Math.max(0, p.life / 100);
+          ctx.fillStyle = `rgba(255, 120, 180, ${p.alpha})`;
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.fillText(p.ch, p.x, p.y);
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
