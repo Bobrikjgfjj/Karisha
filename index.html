@@ -6,8 +6,15 @@
   <title>Для Каришки</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --pink: #ff2e88;
+      --rose: #ff77b7;
+      --soft: #ffe3f0;
+      --glass: rgba(18, 10, 18, 0.72);
+      --border: rgba(255, 119, 183, 0.28);
+    }
     body {
-      background: radial-gradient(circle at 50% 35%, #1d0914 0%, #07050a 70%);
+      background: radial-gradient(circle at 50% 35%, #200916 0%, #07050a 72%);
       color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
@@ -15,19 +22,20 @@
       display: grid;
       place-items: center;
     }
-    canvas {
+    canvas#fx {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
+      z-index: 1;
     }
     .screen {
       position: relative;
       z-index: 2;
-      width: min(92vw, 390px);
+      width: min(92vw, 400px);
       text-align: center;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
     .hidden {
       opacity: 0;
@@ -35,82 +43,197 @@
       transform: translateY(14px) scale(0.98);
       position: absolute;
     }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
     .badge {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #ff77b7;
+      color: var(--rose);
       border: 1px solid rgba(255, 119, 183, 0.35);
-      background: rgba(255, 45, 135, 0.08);
+      background: rgba(255, 45, 135, 0.09);
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-shadow: 0 0 24px rgba(255, 45, 135, 0.45);
+      min-height: 34px;
     }
+    .caret::after {
+      content: "|";
+      margin-left: 2px;
+      color: var(--rose);
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
     .sub {
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 24px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 13.5px;
+      line-height: 1.48;
+      margin-bottom: 16px;
     }
-    .mono {
+    .map-box {
+      position: relative;
+      width: 100%;
+      height: 148px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 119, 183, 0.24);
+      background: rgba(9, 5, 12, 0.85);
+      margin-bottom: 12px;
+    }
+    canvas#mapCanvas { width: 100%; height: 100%; display: block; }
+    .clocks {
+      display: flex;
+      justify-content: space-between;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #ffb3d6;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
       font-size: 12px;
-      color: #ff99c8;
-      opacity: 0.9;
-      margin-bottom: 20px;
-      min-height: 18px;
+      color: var(--soft);
+      background: rgba(255, 46, 136, 0.14);
+      border: 1px solid rgba(255, 119, 183, 0.25);
+      margin-bottom: 14px;
     }
     .btn {
       appearance: none;
       border: 0;
       cursor: pointer;
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 14px;
       font-size: 15px;
       font-weight: 600;
       color: #fff;
-      background: linear-gradient(135deg, #ff2e88, #ff5f6d);
-      box-shadow: 0 8px 28px rgba(255, 46, 136, 0.38);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      background: linear-gradient(135deg, var(--pink), #ff5f6d);
+      box-shadow: 0 8px 28px rgba(255, 46, 136, 0.36);
+      transition: transform 0.14s ease, opacity 0.2s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-ghost {
       margin-top: 10px;
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: none;
       font-weight: 500;
     }
-    .card {
-      background: rgba(18, 10, 18, 0.68);
-      border: 1px solid rgba(255, 119, 183, 0.25);
-      backdrop-filter: blur(14px);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
     .reason {
-      margin: 16px 0 20px;
+      margin: 12px 0 14px;
       padding: 14px;
       border-radius: 14px;
-      background: rgba(255, 46, 136, 0.1);
-      border: 1px solid rgba(255, 119, 183, 0.22);
+      background: rgba(255, 46, 136, 0.11);
+      border: 1px solid rgba(255, 119, 183, 0.24);
       font-size: 14px;
       line-height: 1.5;
-      color: #ffe3f0;
-      min-height: 64px;
+      color: var(--soft);
+      min-height: 76px;
       display: grid;
       place-items: center;
+    }
+    .reason.secret {
+      background: linear-gradient(135deg, rgba(255, 46, 136, 0.24), rgba(255, 119, 183, 0.14));
+      border-color: rgba(255, 150, 205, 0.6);
+      box-shadow: 0 0 24px rgba(255, 46, 136, 0.22);
+    }
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      height: 92px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 119, 183, 0.3);
+      margin-bottom: 14px;
+      background: rgba(255, 46, 136, 0.12);
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #fff;
+      font-weight: 500;
+    }
+    canvas#scratchCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    .hug-wrap {
+      position: relative;
+      margin-top: 12px;
+      display: grid;
+      place-items: center;
+    }
+    .hug-btn {
+      position: relative;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 119, 183, 0.35);
+      background: rgba(255, 46, 136, 0.14);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .hug-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 46, 136, 0.55), rgba(255, 119, 183, 0.75));
+      pointer-events: none;
+    }
+    .hug-label { position: relative; z-index: 2; }
+    .ring-svg {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 227, 240, 0.72);
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
   </style>
 </head>
@@ -118,52 +241,213 @@
   <canvas id="fx"></canvas>
 
   <section id="s1" class="screen card">
-    <div class="badge">SIGNAL: UA ↔ OSNABRÜCK</div>
-    <h1>Для Каришки</h1>
-    <p class="sub">Небольшой сигнал через расстояние. Нажми, когда будешь готова.</p>
-    <div id="status" class="mono">Ожидание касания...</div>
+    <div class="badge">LIVE LINK • KHARKIV ↔ OSNABRÜCK</div>
+    <h1 id="t1" class="caret"></h1>
+    <p class="sub">Сигнал прокладывает маршрут через расстояние. Нажми, когда будешь готова.</p>
+    <div class="map-box"><canvas id="mapCanvas"></canvas></div>
+    <div class="clocks">
+      <span id="clkUa">Харьков: --:--</span>
+      <span id="clkDe">Оснабрюк: --:--</span>
+    </div>
     <button id="startBtn" class="btn">Открыть сигнал</button>
   </section>
 
   <section id="s2" class="screen hidden">
-    <div class="badge">Bloom Mode</div>
-    <h1>Ты — мой космос</h1>
-    <p class="sub">Нажми на экран в любом месте, чтобы зажечь ещё частиц.</p>
+    <div class="badge">Bloom + Parallax</div>
+    <h1 id="t2" class="caret"></h1>
+    <p class="sub">Веди пальцем или наклоняй телефон — цветок дышит. Тапни по экрану для искр.</p>
     <button id="nextBtn" class="btn">Открыть послание</button>
   </section>
 
   <section id="s3" class="screen card hidden">
     <div class="badge">Только для тебя</div>
-    <h1>Я скучаю, Кариш</h1>
-    <p class="sub">Даже когда между нами километры, ты всегда ближе всех.</p>
-    <div id="reasonBox" class="reason">Нажми кнопку ниже, чтобы вытащить карточку.</div>
+    <h1 id="t3" class="caret"></h1>
+    <div class="counter-pill" id="pairCounter">Вместе с 15 августа</div>
+
+    <div class="meta-row">
+      <span id="deckProgress">Карточки: 0 / 5</span>
+      <span>Без повторов</span>
+    </div>
+    <div id="reasonBox" class="reason">Нажми «Ещё одна причина», чтобы открыть колоду.</div>
     <button id="reasonBtn" class="btn">Ещё одна причина</button>
-    <button id="hugBtn" class="btn btn-ghost">Обнять на расстоянии</button>
+
+    <div class="meta-row" style="margin-top: 14px;">
+      <span>Секретная карточка</span>
+      <span id="scratchStatus">Сотри слой</span>
+    </div>
+    <div class="scratch-wrap">
+      <div class="scratch-secret">Когда мы встретимся, я заберу тебя в самый долгий офлайн и никому не отдам.</div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <div class="hug-wrap">
+      <button id="hugBtn" class="hug-btn">
+        <div id="hugFill" class="hug-fill"></div>
+        <span id="hugLabel" class="hug-label">Удерживай, чтобы обнять</span>
+        <svg class="ring-svg" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" />
+          <circle id="hugRing" cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="3"
+            stroke-dasharray="94.25" stroke-dashoffset="94.25" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <button id="replayBtn" class="btn btn-ghost">Вернуться к цветку</button>
   </section>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
+    const PAIR_START_DATE = (() => {
+      const now = new Date();
+      const year = (now.getMonth() > 7 || (now.getMonth() === 7 && now.getDate() >= 15))
+        ? now.getFullYear()
+        : now.getFullYear() - 1;
+      return new Date(year, 7, 15);
+    })();
+
     const tg = window.Telegram?.WebApp;
     tg?.expand?.();
     const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 
-    const canvas = document.getElementById("fx");
-    const ctx = canvas.getContext("2d");
+    function updatePairCounter() {
+      const now = new Date();
+      const startMid = new Date(PAIR_START_DATE.getFullYear(), PAIR_START_DATE.getMonth(), PAIR_START_DATE.getDate());
+      const nowMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.max(0, Math.floor((nowMid - startMid) / 86400000));
+      const word = days % 10 === 1 && days % 100 !== 11 ? "день"
+        : (days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20)) ? "дня" : "дней";
+      document.getElementById("pairCounter").textContent = `Вместе ${days} ${word} • с 15 августа`;
+    }
+    updatePairCounter();
+
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => new Intl.DateTimeFormat("ru-RU", {
+        timeZone: tz, hour: "2-digit", minute: "2-digit"
+      }).format(now);
+      document.getElementById("clkUa").textContent = `Харьков: ${fmt("Europe/Kyiv")}`;
+      document.getElementById("clkDe").textContent = `Оснабрюк: ${fmt("Europe/Berlin")}`;
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    const typeTimers = new WeakMap();
+    function typeText(el, text, speed = 28, onDone) {
+      clearTimeout(typeTimers.get(el));
+      el.textContent = "";
+      el.classList.add("caret");
+      let i = 0;
+      const step = () => {
+        el.textContent = text.slice(0, i++);
+        if (i <= text.length) {
+          typeTimers.set(el, setTimeout(step, speed));
+        } else {
+          el.classList.remove("caret");
+          onDone?.();
+        }
+      };
+      step();
+    }
+
+    function showScreen(id) {
+      ["s1", "s2", "s3"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+      if (id === "s1") typeText(document.getElementById("t1"), "Для Каришки", 45);
+      if (id === "s2") typeText(document.getElementById("t2"), "Ты — мой космос", 45);
+      if (id === "s3") {
+        typeText(document.getElementById("t3"), "Я скучаю, Кариш", 42);
+        initScratch();
+      }
+    }
+    showScreen("s1");
+
+    const mapCanvas = document.getElementById("mapCanvas");
+    const mctx = mapCanvas.getContext("2d");
+    let mapPulse = 0;
+
+    function resizeMap() {
+      const rect = mapCanvas.getBoundingClientRect();
+      mapCanvas.width = rect.width * devicePixelRatio;
+      mapCanvas.height = rect.height * devicePixelRatio;
+      mctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    window.addEventListener("resize", resizeMap);
+    resizeMap();
+
+    function drawMap() {
+      const w = mapCanvas.width / devicePixelRatio;
+      const h = mapCanvas.height / devicePixelRatio;
+      mctx.clearRect(0, 0, w, h);
+
+      mctx.strokeStyle = "rgba(255, 119, 183, 0.08)";
+      mctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) {
+        mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, h); mctx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke();
+      }
+
+      const p1 = { x: w * 0.18, y: h * 0.64 };
+      const p2 = { x: w * 0.82, y: h * 0.42 };
+      const ctrl = { x: w * 0.5, y: h * 0.06 };
+
+      mctx.setLineDash([4, 6]);
+      mctx.strokeStyle = "rgba(255, 119, 183, 0.45)";
+      mctx.lineWidth = 1.6;
+      mctx.beginPath();
+      mctx.moveTo(p1.x, p1.y);
+      mctx.quadraticCurveTo(ctrl.x, ctrl.y, p2.x, p2.y);
+      mctx.stroke();
+      mctx.setLineDash([]);
+
+      mapPulse = (mapPulse + 0.012) % 1;
+      const t = mapPulse;
+      const bx = (1 - t) * (1 - t) * p1.x + 2 * (1 - t) * t * ctrl.x + t * t * p2.x;
+      const by = (1 - t) * (1 - t) * p1.y + 2 * (1 - t) * t * ctrl.y + t * t * p2.y;
+
+      mctx.fillStyle = "#ff77b7";
+      mctx.shadowColor = "#ff2e88";
+      mctx.shadowBlur = 12;
+      mctx.beginPath();
+      mctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.shadowBlur = 0;
+
+      const drawCity = (pt, label, pulseOffset) => {
+        const r = 4.5 + Math.sin(Date.now() * 0.005 + pulseOffset) * 1.4;
+        mctx.fillStyle = "rgba(255, 46, 136, 0.25)";
+        mctx.beginPath(); mctx.arc(pt.x, pt.y, r + 5, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = "#fff";
+        mctx.beginPath(); mctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = "#ffe3f0";
+        mctx.font = "11px ui-monospace, monospace";
+        mctx.fillText(label, pt.x - 16, pt.y + 18);
+      };
+      drawCity(p1, "KH", 0);
+      drawCity(p2, "OSN", 2);
+
+      requestAnimationFrame(drawMap);
+    }
+    drawMap();
+
+    const fx = document.getElementById("fx");
+    const ctx = fx.getContext("2d");
     let w = 0, h = 0, mode = "stars";
     const particles = [];
     const stars = [];
+    let px = 0, py = 0, targetPx = 0, targetPy = 0;
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+    function resizeFx() {
+      w = fx.width = window.innerWidth;
+      h = fx.height = window.innerHeight;
     }
-    window.addEventListener("resize", resize);
-    resize();
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
 
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 95; i++) {
       stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
+        x: Math.random() * w, y: Math.random() * h,
         r: Math.random() * 1.6 + 0.4,
         a: Math.random() * 0.7 + 0.2,
         s: Math.random() * 0.015 + 0.005
@@ -172,17 +456,18 @@
 
     function spawnFlower() {
       particles.length = 0;
-      const cx = w / 2;
-      const cy = h * 0.42;
+      const cx = w / 2, cy = h * 0.4;
       const scale = Math.min(w, h) * 0.34;
       const word = "КАРИША";
       for (let i = 0; i < 360; i++) {
-        const t = Math.random() * Math.PI * 2;
-        const r = Math.pow(Math.random(), 0.52);
-        const petal = 0.62 + 0.38 * Math.cos(5 * t);
+        const ang = Math.random() * Math.PI * 2;
+        const rad = Math.pow(Math.random(), 0.52);
+        const petal = 0.62 + 0.38 * Math.cos(5 * ang);
+        const dx = Math.cos(ang) * scale * rad * petal;
+        const dy = Math.sin(ang) * scale * rad * petal;
         particles.push({
-          tx: cx + Math.cos(t) * scale * r * petal,
-          ty: cy + Math.sin(t) * scale * r * petal,
+          dx, dy,
+          tx: cx + dx, ty: cy + dy,
           x: cx + (Math.random() - 0.5) * w,
           y: cy + (Math.random() - 0.5) * h,
           vx: 0, vy: 0,
@@ -199,65 +484,28 @@
       const chars = heart ? ["❤", "✦", "✧", "💖"] : ["✦", "✧", "•", "⋆"];
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 1.5 + Math.random() * 4.5;
+        const spd = 1.6 + Math.random() * 4.8;
         particles.push({
           x, y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.2,
+          vy: Math.sin(ang) * spd - 1.3,
           ch: chars[i % chars.length],
           alpha: 1,
-          size: heart ? 14 + Math.random() * 8 : 10 + Math.random() * 6,
-          life: 70 + Math.random() * 40,
+          size: heart ? 15 + Math.random() * 8 : 10 + Math.random() * 6,
+          life: 72 + Math.random() * 42,
           type: "burst"
         });
       }
     }
 
-    function show(id) {
-      ["s1", "s2", "s3"].forEach(s => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
-      });
-    }
-
-    const s1 = document.getElementById("s1");
-    const status = document.getElementById("status");
-    const reasons = [
-      "Ты умеешь делать обычный день тёплым одним сообщением.",
-      "С тобой даже расстояние не мешает чувствовать себя рядом.",
-      "У тебя самая уютная энергия и классное чувство юмора.",
-      "Мне нравится просто знать, что ты есть в моей жизни.",
-      "Когда мы наконец встретимся, я тебя не отпущу."
-    ];
-    let rIdx = 0;
-
-    document.getElementById("startBtn").addEventListener("click", () => {
-      haptic("medium");
-      status.textContent = "Устанавливаю канал...";
-      setTimeout(() => { status.textContent = "Готово."; }, 450);
-      setTimeout(() => {
-        mode = "flower";
-        spawnFlower();
-        show("s2");
-      }, 750);
+    window.addEventListener("pointermove", (e) => {
+      targetPx = (e.clientX / w - 0.5) * 28;
+      targetPy = (e.clientY / h - 0.5) * 28;
     });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      haptic("light");
-      mode = "stars";
-      burst(w / 2, h / 2, 42, true);
-      show("s3");
-    });
-
-    document.getElementById("reasonBtn").addEventListener("click", () => {
-      haptic("light");
-      document.getElementById("reasonBox").textContent = reasons[rIdx % reasons.length];
-      rIdx++;
-      burst(w / 2, h * 0.55, 22, false);
-    });
-
-    document.getElementById("hugBtn").addEventListener("click", () => {
-      haptic("heavy");
-      burst(w / 2, h * 0.45, 48, true);
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      targetPx = Math.max(-28, Math.min(28, e.gamma * 0.7));
+      targetPy = Math.max(-28, Math.min(28, (e.beta - 45) * 0.5));
     });
 
     window.addEventListener("pointerdown", (e) => {
@@ -268,6 +516,9 @@
     });
 
     function loop() {
+      px += (targetPx - px) * 0.08;
+      py += (targetPy - py) * 0.08;
+
       ctx.fillStyle = mode === "flower" ? "rgba(7, 5, 10, 0.22)" : "rgba(7, 5, 10, 0.35)";
       ctx.fillRect(0, 0, w, h);
 
@@ -275,9 +526,13 @@
         st.a += Math.sin(Date.now() * st.s) * 0.008;
         ctx.fillStyle = `rgba(255, 210, 232, ${Math.max(0.15, Math.min(0.9, st.a))})`;
         ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.arc(st.x + px * 0.25, st.y + py * 0.25, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      const breath = 1 + Math.sin(Date.now() * 0.0024) * 0.055;
+      const cx = w / 2 + px;
+      const cy = h * 0.4 + py;
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -285,16 +540,15 @@
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (p.type === "flower") {
-          p.x += (p.tx - p.x) * 0.06;
-          p.y += (p.ty - p.y) * 0.06;
+          p.tx = cx + p.dx * breath;
+          p.ty = cy + p.dy * breath;
+          p.x += (p.tx - p.x) * 0.07;
+          p.y += (p.ty - p.y) * 0.07;
           ctx.fillStyle = `rgba(255, 95, 162, ${p.alpha})`;
           ctx.font = `${p.size}px ui-monospace, monospace`;
           ctx.fillText(p.ch, p.x, p.y);
         } else {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.06;
-          p.life -= 1;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 1;
           p.alpha = Math.max(0, p.life / 100);
           ctx.fillStyle = `rgba(255, 120, 180, ${p.alpha})`;
           ctx.font = `${p.size}px sans-serif`;
@@ -305,6 +559,169 @@
       requestAnimationFrame(loop);
     }
     loop();
+
+    const BASE_REASONS = [
+      "Ты умеешь делать обычный день тёплым одним сообщением.",
+      "С тобой даже расстояние не мешает чувствовать себя рядом.",
+      "У тебя самая уютная энергия и классное чувство юмора.",
+      "Мне нравится просто знать, что ты есть в моей жизни.",
+      "С каждым днём с 15 августа ты становишься ещё роднее."
+    ];
+    const SECRET_CARD = "Секретная карточка разблокирована: ты — мой главный выбор, независимо от километров.";
+
+    let deck = [];
+    let openedCount = 0;
+
+    function shuffleDeck() {
+      deck = [...BASE_REASONS];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      openedCount = 0;
+      document.getElementById("deckProgress").textContent = `Карточки: 0 / ${BASE_REASONS.length}`;
+    }
+    shuffleDeck();
+
+    const reasonBox = document.getElementById("reasonBox");
+    document.getElementById("reasonBtn").addEventListener("click", () => {
+      haptic("light");
+      if (deck.length > 0) {
+        const cardText = deck.pop();
+        openedCount++;
+        reasonBox.classList.remove("secret");
+        document.getElementById("deckProgress").textContent = `Карточки: ${openedCount} / ${BASE_REASONS.length}`;
+        typeText(reasonBox, cardText, 22);
+        burst(w / 2, h * 0.52, 20, false);
+      } else {
+        reasonBox.classList.add("secret");
+        document.getElementById("deckProgress").textContent = `Финал • ${BASE_REASONS.length} / ${BASE_REASONS.length}`;
+        typeText(reasonBox, SECRET_CARD, 22);
+        burst(w / 2, h * 0.5, 44, true);
+      }
+    });
+
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const sctx = scratchCanvas.getContext("2d");
+    let scratchReady = false, scratching = false, revealed = false;
+
+    function initScratch() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      scratchCanvas.width = rect.width * devicePixelRatio;
+      scratchCanvas.height = rect.height * devicePixelRatio;
+      sctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      sctx.globalCompositeOperation = "source-over";
+      const grad = sctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#4b1834");
+      grad.addColorStop(1, "#2a1024");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, rect.width, rect.height);
+      sctx.fillStyle = "#ffc2e0";
+      sctx.font = "600 13px sans-serif";
+      sctx.textAlign = "center";
+      sctx.textBaseline = "middle";
+      sctx.fillText("✦ Сотри, чтобы прочитать ✦", rect.width / 2, rect.height / 2);
+      revealed = false;
+      scratchReady = true;
+      document.getElementById("scratchStatus").textContent = "Сотри слой";
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (!scratchReady || revealed) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      sctx.globalCompositeOperation = "destination-out";
+      sctx.beginPath();
+      sctx.arc(x, y, 20, 0, Math.PI * 2);
+      sctx.fill();
+
+      const img = sctx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let clear = 0;
+      for (let i = 3; i < img.length; i += 16) if (img[i] === 0) clear++;
+      const ratio = clear / (img.length / 16);
+      if (ratio > 0.55) {
+        revealed = true;
+        scratchCanvas.style.transition = "opacity 0.45s ease";
+        scratchCanvas.style.opacity = "0";
+        document.getElementById("scratchStatus").textContent = "Открыто";
+        haptic("medium");
+        burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, true);
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("pointermove", (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("pointerup", () => { scratching = false; });
+
+    const hugBtn = document.getElementById("hugBtn");
+    const hugFill = document.getElementById("hugFill");
+    const hugRing = document.getElementById("hugRing");
+    const hugLabel = document.getElementById("hugLabel");
+    const RING_LEN = 94.25;
+    const HOLD_MS = 2200;
+    let hugStart = 0, hugRaf = 0, hugDone = false;
+
+    function updateHug() {
+      const p = Math.min(1, (performance.now() - hugStart) / HOLD_MS);
+      hugFill.style.width = `${p * 100}%`;
+      hugRing.style.strokeDashoffset = `${RING_LEN * (1 - p)}`;
+      if (Math.random() < 0.25) haptic("light");
+      if (p < 1) {
+        hugRaf = requestAnimationFrame(updateHug);
+      } else {
+        hugDone = true;
+        haptic("heavy");
+        hugLabel.textContent = "Обнял крепко 💗";
+        burst(w / 2, h * 0.45, 58, true);
+        setTimeout(() => {
+          hugDone = false;
+          hugFill.style.width = "0%";
+          hugRing.style.strokeDashoffset = `${RING_LEN}`;
+          hugLabel.textContent = "Удерживай, чтобы обнять";
+        }, 1600);
+      }
+    }
+
+    hugBtn.addEventListener("pointerdown", () => {
+      if (hugDone) return;
+      hugStart = performance.now();
+      hugLabel.textContent = "Держи...";
+      cancelAnimationFrame(hugRaf);
+      hugRaf = requestAnimationFrame(updateHug);
+    });
+    const cancelHug = () => {
+      if (hugDone) return;
+      cancelAnimationFrame(hugRaf);
+      hugFill.style.width = "0%";
+      hugRing.style.strokeDashoffset = `${RING_LEN}`;
+      hugLabel.textContent = "Удерживай, чтобы обнять";
+    };
+    hugBtn.addEventListener("pointerup", cancelHug);
+    hugBtn.addEventListener("pointerleave", cancelHug);
+    hugBtn.addEventListener("pointercancel", cancelHug);
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      haptic("medium");
+      mode = "flower";
+      spawnFlower();
+      showScreen("s2");
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      haptic("light");
+      mode = "stars";
+      burst(w / 2, h / 2, 42, true);
+      showScreen("s3");
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      haptic("light");
+      mode = "flower";
+      spawnFlower();
+      showScreen("s2");
+    });
   </script>
 </body>
 </html>
